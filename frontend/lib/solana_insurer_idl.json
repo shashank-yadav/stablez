@@ -1,0 +1,470 @@
+{
+  "address": "8NWZxdtcPzyrHpHK298ZoSVHqwow7V4drHudfDKphUD2",
+  "metadata": {
+    "name": "solana_insurer",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "USDC mint account"
+          ]
+        },
+        {
+          "name": "vault",
+          "docs": [
+            "USDC vault token account (must be owned by state PDA)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_user_liability",
+      "docs": [
+        "Initialize a user's liability tracking account",
+        "Must be called before a user can lock USDC"
+      ],
+      "discriminator": [
+        208,
+        58,
+        55,
+        45,
+        113,
+        239,
+        127,
+        219
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "docs": [
+            "User initializing their liability account"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "user_liability",
+          "docs": [
+            "User's liability tracking account"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  108,
+                  105,
+                  97,
+                  98,
+                  105,
+                  108,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "mint_liability",
+      "docs": [
+        "Lock USDC: user -> vault",
+        "User must have initialized their liability account first"
+      ],
+      "discriminator": [
+        186,
+        197,
+        55,
+        185,
+        133,
+        100,
+        19,
+        152
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "user",
+          "docs": [
+            "User locking their USDC"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "user_liability",
+          "docs": [
+            "User's liability tracking account (must already be initialized)"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  108,
+                  105,
+                  97,
+                  98,
+                  105,
+                  108,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_usdc_account",
+          "docs": [
+            "User's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "docs": [
+            "Vault token account (must match state + invariants)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "redeem_liability",
+      "docs": [
+        "Unlock USDC: vault -> user",
+        "User can only redeem their own locked funds"
+      ],
+      "discriminator": [
+        236,
+        137,
+        243,
+        172,
+        101,
+        122,
+        190,
+        74
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "user",
+          "docs": [
+            "User redeeming their USDC"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "user_liability",
+          "docs": [
+            "User's liability tracking account"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  108,
+                  105,
+                  97,
+                  98,
+                  105,
+                  108,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_usdc_account",
+          "docs": [
+            "User's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "docs": [
+            "Vault token account (must match state + invariants)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "State",
+      "discriminator": [
+        216,
+        146,
+        107,
+        94,
+        104,
+        75,
+        182,
+        177
+      ]
+    },
+    {
+      "name": "UserLiability",
+      "discriminator": [
+        27,
+        206,
+        89,
+        11,
+        205,
+        210,
+        151,
+        19
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Overflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6001,
+      "name": "Underflow",
+      "msg": "Math underflow"
+    },
+    {
+      "code": 6002,
+      "name": "InsufficientUserLiability",
+      "msg": "Not enough user liability to redeem this amount"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidVaultOwner",
+      "msg": "Vault owner must be the state PDA"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidVaultMint",
+      "msg": "Vault mint must match state USDC mint"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidVault",
+      "msg": "Vault does not match state vault"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidTokenAccountOwner",
+      "msg": "Token account owner does not match user"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidTokenMint",
+      "msg": "Token account mint does not match state USDC mint"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidUserLiability",
+      "msg": "User liability record does not match signer"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6010,
+      "name": "InsufficientVaultBalance",
+      "msg": "Vault does not have enough balance"
+    }
+  ],
+  "types": [
+    {
+      "name": "State",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "usdc_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "total_liabilities",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserLiability",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}

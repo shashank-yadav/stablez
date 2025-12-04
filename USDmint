@@ -1,0 +1,27 @@
+Creating token DNaoimyrMiczZpDdkVs9hfSaG9D31YnDtEmgnWqikCc2 under program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+
+Address:  DNaoimyrMiczZpDdkVs9hfSaG9D31YnDtEmgnWqikCc2
+Decimals:  6
+
+Signature: 5e6JYEkx6SiKdMny8L7VUnoeao5ZDbTAvmLKu8WChzzZbyms4NAi5EvJSXFR2zigxUi8yzbeypsyEbVtJRRh5iH7
+
+
+
+spl-token create-account DNaoimyrMiczZpDdkVs9hfSaG9D31YnDtEmgnWqikCc2 --owner 2HXsZw423AvvnSt85ob1LbN4idAxF7txc15LtgYYv2sF --fee-payer ~/.config/solana/id.json --url https://api.testnet.solana.com
+
+Creating account 9Je3zP6YnP9ZKBm59ntZGH15FJUjdYg5sRAFwVJaE3TH
+
+Signature: 28Xa3hayxJP1t36NKRAmN47EhTp3a2vJHgiR1Rp2HmHt2dcGUAX4gYHBrChWV8TbLMfmBeuEiyWENjDZyoJcNwkM
+
+
+
+Wallet: AcVnA5hVfrHYJArcoVUiNNMLZiTDDGxbPq5RPdzRqA8F
+State PDA: A72yYMDnt9J8GtCcLVrhuSF1c4hd2waWXPRDwHDzX6To bump: 255
+Vault token account: 6azwvhGwdTqc9Lf35vYTbr9mpkaCgvLPqB7T6faiMZUX
+Calling initialize...
+Initialized insurer state
+UserLiability PDA: 9x2LRtCAk4Lr4rvS6mPxriNWBW5MwVytKz2HerBypLZS
+Calling initializeUserLiability...
+Initialized user liability
+User USDC ATA: 8vHtw5MUJ8Se9XGEV8wwKzS4ypNF27ekRjCka87D9SG1
+Done.
